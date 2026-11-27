@@ -1,0 +1,33 @@
+import ProductRow from './ProductRow.jsx';
+
+/**
+ * Bảng hiển thị danh sách sản phẩm với 7 cột theo đúng thứ tự yêu cầu.
+ */
+export default function ProductTable({ products = [], categoriesMap, onEdit, onDelete }) {
+  return (
+    <table className="product-table" data-testid="product-table">
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>SKU</th>
+          <th>Danh mục</th>
+          <th>Giá</th>
+          <th>Tồn kho</th>
+          <th>Trạng thái</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        {products.map((product) => (
+          <ProductRow
+            key={product.id}
+            product={product}
+            categoriesMap={categoriesMap}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        ))}
+      </tbody>
+    </table>
+  );
+}
